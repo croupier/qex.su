@@ -1,0 +1,15 @@
+{
+  "name": "QEX",
+  "short_name": "QEX",
+  "description": "OneBar, Commander и Switcher — небольшие открытые утилиты",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f2ea",
+  "theme_color": "#10171c",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

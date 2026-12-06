@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qex.su/sitemap.xml
