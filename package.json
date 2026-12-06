@@ -1,0 +1,19 @@
+{
+  "name": "qex-hub-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "serve": "node scripts/serve.mjs",
+    "brand": "node scripts/generate-brand.mjs",
+    "og": "node scripts/generate-og.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/onest": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.0",
+    "@tailwindcss/cli": "^4.3.5",
+    "html-validate": "^11.23.0"
+  }
+}

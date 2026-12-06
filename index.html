@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QEX — OneBar, Commander и Switcher</title>
+<meta name="description" content="QEX — набор небольших программ, написанных с нуля: OneBar для поиска и запуска действий на Android, Commander как смесь Total Commander и WinSCP, Switcher как аналог Punto Switcher. Открытый код, без рекламы.">
+<link rel="canonical" href="https://qex.su/">
+<meta name="theme-color" content="#10171c">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./assets/styles.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QEX">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://qex.su/">
+<meta property="og:title" content="QEX — один бренд, три инструмента">
+<meta property="og:description" content="OneBar — поиск и действия на Android. Commander — двухпанельный файловый менеджер с SSH. Switcher — перекодировка раскладки по хоткею. Открытый код, без рекламы и продажи данных.">
+<meta property="og:image" content="https://qex.su/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QEX — OneBar, Commander и Switcher">
+<meta name="twitter:description" content="Небольшие программы, написанные с нуля: поиск на Android, файловый менеджер с SSH и переключатель раскладки.">
+<meta name="twitter:image" content="https://qex.su/assets/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "QEX",
+  "url": "https://qex.su/",
+  "description": "Открытые утилиты для повседневной работы: OneBar, Commander и Switcher.",
+  "founder": {
+    "@type": "Person",
+    "name": "croupier",
+    "url": "https://github.com/croupier"
+  }
+}
+</script>
+<script src="./assets/site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-mint focus:px-5 focus:py-2 focus:font-semibold focus:text-graphite">К основному содержимому</a>
+
+<header class="sticky top-0 z-40 border-b border-graphite-line/60 bg-graphite/95 backdrop-blur">
+  <div class="site-container flex items-center gap-4 py-3">
+    <a href="./" class="flex shrink-0 items-center gap-2.5 text-cream no-underline">
+      <span class="brand-mark" aria-hidden="true">Q</span>
+      <span class="brand-word text-[0.95rem] text-cream">QEX</span>
+    </a>
+    <nav aria-label="Разделы страницы" class="ml-auto flex items-center gap-1 overflow-x-auto text-sm text-cream/75">
+      <a class="whitespace-nowrap rounded-full px-3 py-2 hover:bg-graphite-soft hover:text-mint" href="#products">Продукты</a>
+      <a class="whitespace-nowrap rounded-full px-3 py-2 hover:bg-graphite-soft hover:text-mint" href="#principles">Принципы</a>
+      <a class="whitespace-nowrap rounded-full px-3 py-2 hover:bg-graphite-soft hover:text-mint" href="#install">Где брать</a>
+      <a class="whitespace-nowrap rounded-full px-3 py-2 hover:bg-graphite-soft hover:text-mint" href="#roadmap">Развитие</a>
+      <a class="whitespace-nowrap rounded-full px-3 py-2 hover:bg-graphite-soft hover:text-mint" href="#faq">Вопросы</a>
+      <a class="whitespace-nowrap rounded-full px-3 py-2 hover:bg-graphite-soft hover:text-mint" href="https://github.com/croupier">Исходники</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- герой: хаб ещё не продаёт, он объясняет, что под брендом лежит -->
+  <section class="hero-glow grid-pattern text-cream">
+    <div class="site-container grid items-center gap-12 py-16 md:grid-cols-[1.05fr_0.95fr] md:py-24">
+      <div>
+        <p class="state-chip mb-6">3 продукта · открытый код · 0 ₽</p>
+        <h1 class="text-balance max-w-[30rem] font-display text-[2.05rem] leading-[1.12] font-bold sm:text-[2.5rem] md:text-[2.9rem]">
+          Один бренд. <span class="text-mint">Три инструмента</span>
+        </h1>
+        <p class="text-balance mt-6 max-w-[34rem] text-lg leading-relaxed text-cream/80">
+          QEX — это OneBar, Commander и Switcher: поиск и запуск действий на Android, двухпанельный
+          файловый менеджер с сетью и переключатель раскладки. Написаны с нуля, без рекламы и продажи
+          данных, с открытым кодом.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-3">
+          <a class="rounded-full bg-mint px-6 py-3.5 font-semibold text-graphite no-underline shadow-[0_10px_30px_-12px_rgba(124,231,178,0.7)] transition hover:bg-mint-soft" href="#products">Смотреть продукты</a>
+          <a class="rounded-full border border-graphite-line px-6 py-3.5 font-semibold text-cream no-underline transition hover:border-mint hover:text-mint" href="#install">Как ставить</a>
+        </div>
+        <p class="mt-6 text-sm text-cream/55">
+          Страница-хаб: описания продуктов живут на их собственных поддоменах, здесь только список и ссылки.
+        </p>
+      </div>
+
+      <div class="card-dark relative overflow-hidden p-6 sm:p-8">
+        <p class="mb-5 font-display text-xs tracking-[0.2em] text-mint/70 uppercase">Что где лежит</p>
+        <ul class="space-y-4">
+          <li class="flex items-start gap-3">
+            <span class="dot dot-done mt-2.5" aria-hidden="true"></span>
+            <span>
+              <a class="font-display font-semibold text-cream no-underline hover:text-mint" href="https://onebar.qex.su/">OneBar</a>
+              <span class="block text-sm text-cream/60">Поиск по приложениям, контактам и вебу · Android · 0.21.1</span>
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="dot dot-wip mt-2.5" aria-hidden="true"></span>
+            <span>
+              <a class="font-display font-semibold text-cream no-underline hover:text-mint" href="https://commander.qex.su/">Commander</a>
+              <span class="block text-sm text-cream/60">Файловый менеджер с SSH и двумя панелями · прототип</span>
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="dot dot-done mt-2.5" aria-hidden="true"></span>
+            <span>
+              <a class="font-display font-semibold text-cream no-underline hover:text-mint" href="https://switcher.qex.su/">Switcher</a>
+              <span class="block text-sm text-cream/60">Перекодировка раскладки по хоткею · Windows · 0.1.0</span>
+            </span>
+          </li>
+        </ul>
+        <div class="rule-line mt-7 h-px"></div>
+        <p class="mt-5 text-sm text-cream/60">
+          Поддомены уже смотрят на GitHub Pages, страницы продуктов наполняются по мере готовности.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="py-16 md:py-24">
+    <div class="site-container">
+      <p class="font-display text-xs tracking-[0.2em] text-mint-deep uppercase">Продукты</p>
+      <h2 class="text-balance mt-4 max-w-[36rem] font-display text-[1.9rem] leading-[1.15] font-bold sm:text-[2.2rem]">
+        Один бренд, три разных задачи
+      </h2>
+      <p class="mt-4 max-w-[46rem] leading-relaxed text-muted">
+        Общего у них только подход: одна программа закрывает один сценарий, не пытаясь стать комбайном,
+        и остаётся под контролем человека.
+      </p>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+
+        <article class="card reveal flex flex-col p-7">
+          <span class="tile tile-mint" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <rect x="2.5" y="7" width="19" height="6" rx="3"></rect>
+              <path d="M6 10h4"></path>
+              <path d="M8 19h8"></path>
+            </svg>
+          </span>
+          <h3 class="mt-5 font-display text-xl font-bold">OneBar</h3>
+          <p class="mt-1 text-sm text-muted">Android · Kotlin + Jetpack Compose</p>
+          <p class="mt-4 leading-relaxed text-ink/85">
+            Одна строка, которая находит установленные приложения, контакты и веб-подсказки и сразу
+            запускает действие: звонок, СМС, поиск в Яндексе или Google.
+          </p>
+          <ul class="mt-5 space-y-2 text-sm leading-relaxed text-muted">
+            <li>История и избранное: частое поднимается наверх, дубли не мешают.</li>
+            <li>Действия свайпом раскрываются прямо в строке.</li>
+            <li>Журнал звонков и SMS не читается — разрешений на это нет.</li>
+          </ul>
+          <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-2 border-t border-line pt-5 text-sm">
+            <dt class="text-muted">Версия</dt>
+            <dd class="font-semibold text-ink">0.21.1</dd>
+            <dt class="text-muted">Обновлена</dt>
+            <dd class="font-semibold text-ink">30 ноября 2026</dd>
+          </dl>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a class="rounded-full bg-graphite px-5 py-2.5 text-sm font-semibold text-cream no-underline transition hover:bg-graphite-soft" href="https://oneba.ru/">Описание OneBar</a>
+            <a class="rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-ink no-underline transition hover:border-mint-deep hover:text-mint-deep" href="https://github.com/croupier/OneBar/releases/latest">APK</a>
+          </div>
+        </article>
+
+        <article class="card reveal flex flex-col p-7">
+          <span class="tile tile-slate" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <rect x="2.5" y="4.5" width="8" height="15" rx="2"></rect>
+              <rect x="13.5" y="4.5" width="8" height="15" rx="2"></rect>
+              <path d="M5 8.5h3M5 11.5h3M16 8.5h3M16 11.5h3"></path>
+            </svg>
+          </span>
+          <h3 class="mt-5 font-display text-xl font-bold">Commander</h3>
+          <p class="mt-1 text-sm text-muted">Windows · macOS · Linux (Tauri, Rust)</p>
+          <p class="mt-4 leading-relaxed text-ink/85">
+            Двухпанельный файловый менеджер: порядок Total Commander, сетевые подключения как в WinSCP.
+            Локальные диски, SSH и WebDAV в одном окне, копирование видно и можно отменить.
+          </p>
+          <ul class="mt-5 space-y-2 text-sm leading-relaxed text-muted">
+            <li>Тяжёлые операции уходят в фон со статусом и отменой.</li>
+            <li>Перенос и синхронизация — по плану, который показывается до старта.</li>
+            <li>Чужие плагины Total Commander не поддерживаются намеренно.</li>
+          </ul>
+          <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-2 border-t border-line pt-5 text-sm">
+            <dt class="text-muted">Стадия</dt>
+            <dd class="font-semibold text-ink">прототип</dd>
+            <dt class="text-muted">Релизов</dt>
+            <dd class="font-semibold text-ink">пока нет</dd>
+          </dl>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a class="rounded-full bg-graphite px-5 py-2.5 text-sm font-semibold text-cream no-underline transition hover:bg-graphite-soft" href="https://github.com/croupier/Filer">Репозиторий</a>
+            <a class="rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-ink no-underline transition hover:border-mint-deep hover:text-mint-deep" href="https://commander.qex.su/">Страница продукта</a>
+          </div>
+        </article>
+
+        <article class="card reveal flex flex-col p-7">
+          <span class="tile tile-key" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <rect x="2.5" y="6" width="19" height="12" rx="2.5"></rect>
+              <path d="M6 9.5h1.5M10 9.5h1.5M14 9.5h1.5M17.5 9.5H18M6 12.5h1.5M10 12.5h1.5M14 12.5h1.5M8 15.5h8"></path>
+            </svg>
+          </span>
+          <h3 class="mt-5 font-display text-xl font-bold">Switcher</h3>
+          <p class="mt-1 text-sm text-muted">Windows (готово) · Linux · macOS</p>
+          <p class="mt-4 leading-relaxed text-ink/85">
+            Набрали <span class="font-mono">ghbdtn</span> вместо <span class="font-mono">привет</span> —
+            одна комбинация клавиш перекодировывает выделение или последнее слово. Аналог Punto Switcher
+            на Rust, без установки.
+          </p>
+          <ul class="mt-5 space-y-2 text-sm leading-relaxed text-muted">
+            <li>Срабатывает на отпускании хоткея; стрелка в той же серии — и программа молчит.</li>
+            <li>Буфер обмена возвращается целиком, со всеми форматами.</li>
+            <li>Живёт значком в трее, консоль и стоп-лист не трогает.</li>
+          </ul>
+          <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-2 border-t border-line pt-5 text-sm">
+            <dt class="text-muted">Версия</dt>
+            <dd class="font-semibold text-ink">0.1.0</dd>
+            <dt class="text-muted">Лицензия</dt>
+            <dd class="font-semibold text-ink">MIT</dd>
+          </dl>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a class="rounded-full bg-graphite px-5 py-2.5 text-sm font-semibold text-cream no-underline transition hover:bg-graphite-soft" href="https://switcher.qex.su/">Описание Switcher</a>
+            <a class="rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-ink no-underline transition hover:border-mint-deep hover:text-mint-deep" href="https://github.com/croupier/Switch/releases/latest">Скачать exe</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="principles" class="border-y border-line bg-cream py-16 md:py-24">
+    <div class="site-container">
+      <p class="font-display text-xs tracking-[0.2em] text-mint-deep uppercase">Принципы</p>
+      <h2 class="text-balance mt-4 max-w-[36rem] font-display text-[1.9rem] leading-[1.15] font-bold sm:text-[2.2rem]">
+        Что общее у всех программ QEX
+      </h2>
+
+      <div class="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">
+        <div class="reveal">
+          <h3 class="font-display text-lg font-semibold">Открытый код</h3>
+          <p class="mt-2 leading-relaxed text-muted">
+            Все три проекта лежат на GitHub публично. Можно прочитать, как именно работает поиск,
+            перекодировка или план копирования, — и открыть issue, если что-то не так.
+          </p>
+        </div>
+        <div class="reveal">
+          <h3 class="font-display text-lg font-semibold">Без рекламы и продажи данных</h3>
+          <p class="mt-2 leading-relaxed text-muted">
+            Рекламных SDK нет ни в одном продукте. Аналитика в мобильных сборках включается только
+            по явному согласию и по умолчанию выключена.
+          </p>
+        </div>
+        <div class="reveal">
+          <h3 class="font-display text-lg font-semibold">Данные остаются на устройстве</h3>
+          <p class="mt-2 leading-relaxed text-muted">
+            Контакты, история, избранное и настройки хранятся локально. Сеть нужна там, где она
+            заложена в сценарий: веб-подсказки и SSH-панели.
+          </p>
+        </div>
+        <div class="reveal">
+          <h3 class="font-display text-lg font-semibold">Один файл вместо установщика</h3>
+          <p class="mt-2 leading-relaxed text-muted">
+            Десктопные утилиты не пишутся в реестр и не требуют прав администратора: скачали,
+            запустили, удалили — и ничего не осталось.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="py-16 md:py-24">
+    <div class="site-container">
+      <p class="font-display text-xs tracking-[0.2em] text-mint-deep uppercase">Где брать</p>
+      <h2 class="text-balance mt-4 max-w-[36rem] font-display text-[1.9rem] leading-[1.15] font-bold sm:text-[2.2rem]">
+        GitHub Releases, а не зеркала
+      </h2>
+      <p class="mt-4 max-w-[46rem] leading-relaxed text-muted">
+        Подписанные сборки и контрольные суммы публикуются в релизах репозитория. Там же лежит
+        описание изменений и ссылка на исходный код этой версии.
+      </p>
+
+      <ol class="mt-12 grid gap-6 md:grid-cols-3">
+        <li class="card reveal p-7">
+          <p class="font-display text-sm text-mint-deep">01</p>
+          <h3 class="mt-3 font-display text-lg font-semibold">Скачайте сборку</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            APK для OneBar, <span class="font-mono">.exe</span> для Switcher — в разделе Releases
+            нужного репозитория. Сборки из сторонних зеркал не устанавливайте.
+          </p>
+        </li>
+        <li class="card reveal p-7">
+          <p class="font-display text-sm text-mint-deep">02</p>
+          <h3 class="mt-3 font-display text-lg font-semibold">Сверьте SHA-256</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Рядом с файлом лежит <span class="font-mono">SHA256SUMS</span>. Команды проверки есть
+            в инструкциях по установке на страницах продуктов.
+          </p>
+        </li>
+        <li class="card reveal p-7">
+          <p class="font-display text-sm text-mint-deep">03</p>
+          <h3 class="mt-3 font-display text-lg font-semibold">Обновляйте поверх</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Новый APK тем же ключом подписи сохраняет данные. Перед сменой канала установки сделайте
+            резервную копию.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="roadmap" class="border-y border-line bg-cream py-16 md:py-24">
+    <div class="site-container grid gap-12 md:grid-cols-2">
+      <div class="reveal">
+        <p class="font-display text-xs tracking-[0.2em] text-mint-deep uppercase">Развитие</p>
+        <h2 class="text-balance mt-4 font-display text-[1.9rem] leading-[1.15] font-bold sm:text-[2.2rem]">
+          Уже работает
+        </h2>
+        <ul class="mt-8 space-y-4">
+          <li class="flex gap-3">
+            <span class="dot dot-done mt-2" aria-hidden="true"></span>
+            <span class="leading-relaxed text-ink/85"><strong>OneBar 0.21.1</strong> — поиск по приложениям, контактам и вебу, история, избранное, свайп-действия, светлая и тёмная темы.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="dot dot-done mt-2" aria-hidden="true"></span>
+            <span class="leading-relaxed text-ink/85"><strong>Switcher 0.1.0 для Windows</strong> — перекодировка выделения и последнего слова, конфиг, трей, журнал.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="dot dot-wip mt-2" aria-hidden="true"></span>
+            <span class="leading-relaxed text-ink/85"><strong>Commander</strong> — две панели, локальные операции и сетевые подключения в виде работающего прототипа.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h2 class="text-balance font-display text-[1.9rem] leading-[1.15] font-bold sm:text-[2.2rem]">
+          Дальше — без спешки
+        </h2>
+        <p class="mt-4 text-sm text-muted">Планы не обещания и могут меняться.</p>
+        <ul class="mt-8 space-y-4 leading-relaxed text-ink/85">
+          <li class="flex gap-3">
+            <span class="dot dot-todo mt-2" aria-hidden="true"></span>
+            <span>Порты Switcher для Linux и macOS.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="dot dot-todo mt-2" aria-hidden="true"></span>
+            <span>Первый релиз Commander и страница на commander.qex.su.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="dot dot-todo mt-2" aria-hidden="true"></span>
+            <span>Воспроизводимые сборки и подача OneBar в свободные Android-каталоги.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="dot dot-todo mt-2" aria-hidden="true"></span>
+            <span>Общие для всех продуктов мелочи: автообновление по-человечески и единый формат журналов.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="py-16 md:py-24">
+    <div class="site-container">
+      <p class="font-display text-xs tracking-[0.2em] text-mint-deep uppercase">FAQ</p>
+      <h2 class="text-balance mt-4 max-w-[36rem] font-display text-[1.9rem] leading-[1.15] font-bold sm:text-[2.2rem]">
+        Коротко о главном
+      </h2>
+
+      <div class="card mt-10 divide-y divide-line">
+        <details data-faq-item class="px-6 py-5 md:px-8">
+          <summary class="flex cursor-pointer items-center gap-4 font-display text-[1.05rem] font-semibold">Почему этого нет в Google Play или в репозиториях пакетов?
+            <svg class="faq-chevron ml-auto shrink-0 text-mint-deep" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+          </summary>
+          <div class="leading-relaxed text-muted"><p>Проекты некоммерческие и учебные: для первой публикации хватает GitHub Releases. Регистрация в Play Console и в свободных каталогах — отдельная задача с деньгами и временем, она в планах, но не обещана.</p></div>
+        </details>
+
+        <details data-faq-item class="px-6 py-5 md:px-8">
+          <summary class="flex cursor-pointer items-center gap-4 font-display text-[1.05rem] font-semibold">Это правда бесплатно?
+            <svg class="faq-chevron ml-auto shrink-0 text-mint-deep" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+          </summary>
+          <div class="leading-relaxed text-muted"><p>Да, 0 ₽: без подписок, без про-версий, без встроенных покупок. Платить не за что — реклама не показывается, данные не продаются.</p></div>
+        </details>
+
+        <details data-faq-item class="px-6 py-5 md:px-8">
+          <summary class="flex cursor-pointer items-center gap-4 font-display text-[1.05rem] font-semibold">Кто это делает?
+            <svg class="faq-chevron ml-auto shrink-0 text-mint-deep" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+          </summary>
+          <div class="leading-relaxed text-muted"><p>Один человек под ником <span class="font-mono">croupier</span>. QEX — личная марка для утилит, которые пишутся для себя и остаются открытыми. Код на Kotlin, Rust и TypeScript.</p></div>
+        </details>
+
+        <details data-faq-item class="px-6 py-5 md:px-8">
+          <summary class="flex cursor-pointer items-center gap-4 font-display text-[1.05rem] font-semibold">Чем Switcher лучше Punto Switcher?
+            <svg class="faq-chevron ml-auto shrink-0 text-mint-deep" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+          </summary>
+          <div class="leading-relaxed text-muted"><p>Ничем глобальным. Switcher меньше по поведению: одна перекодировка по хоткею, без автопереключения и без фоновой слежки за каждой клавиатурой. Зато исходники открыты, а вместо установщика — один файл.</p></div>
+        </details>
+
+        <details data-faq-item class="px-6 py-5 md:px-8">
+          <summary class="flex cursor-pointer items-center gap-4 font-display text-[1.05rem] font-semibold">Commander — это клон Total Commander?
+            <svg class="faq-chevron ml-auto shrink-0 text-mint-deep" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+          </summary>
+          <div class="leading-relaxed text-muted"><p>Нет. Берётся то, за что Total Commander и WinSCP любят: две панели, понятная сетевая сессия, видимый результат операции. Плагины чужих форматов не рассматриваются и не планируются.</p></div>
+        </details>
+
+        <details data-faq-item class="px-6 py-5 md:px-8">
+          <summary class="flex cursor-pointer items-center gap-4 font-display text-[1.05rem] font-semibold">Как помочь проекту?
+            <svg class="faq-chevron ml-auto shrink-0 text-mint-deep" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+          </summary>
+          <div class="leading-relaxed text-muted"><p>Сообщать об ошибках и предлагать улучшения в issues нужного репозитория. Перед большой правкой лучше сначала обсудить её в issue, чтобы работа не оказалась впустую.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-16 md:pb-24">
+    <div class="site-container">
+      <div class="card reveal flex flex-wrap items-center gap-6 p-8 md:p-10">
+        <div>
+          <h2 class="font-display text-2xl font-bold">Нашли ошибку в описании или в программе?</h2>
+          <p class="mt-2 text-muted">Открытые репозитории для того и нужны: issue в нужном проекте быстрее, чем личное сообщение.</p>
+        </div>
+        <div class="flex flex-wrap gap-3 md:ml-auto">
+          <a class="rounded-full bg-graphite px-6 py-3.5 font-semibold text-cream no-underline transition hover:bg-graphite-soft" href="https://github.com/croupier/OneBar/issues">OneBar</a>
+          <a class="rounded-full bg-graphite px-6 py-3.5 font-semibold text-cream no-underline transition hover:bg-graphite-soft" href="https://github.com/croupier/Filer/issues">Commander</a>
+          <a class="rounded-full bg-graphite px-6 py-3.5 font-semibold text-cream no-underline transition hover:bg-graphite-soft" href="https://github.com/croupier/Switch/issues">Switcher</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-graphite-line bg-graphite py-12 text-cream">
+  <div class="site-container flex flex-wrap items-start gap-10">
+    <div class="max-w-[24rem]">
+      <a href="./" class="flex items-center gap-2.5 text-cream no-underline">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span class="brand-word text-[0.95rem]">QEX</span>
+      </a>
+      <p class="mt-4 text-sm leading-relaxed text-cream/60">
+        Небольшие утилиты, которые пишутся с нуля и остаются под контролем человека. Без рекламы,
+        без продажи данных, с открытым кодом.
+      </p>
+    </div>
+    <nav aria-label="Продукты" class="text-sm">
+      <h2 class="font-display text-xs tracking-[0.2em] uppercase text-cream/45">Продукты</h2>
+      <ul class="mt-4 space-y-2.5 text-cream/75">
+        <li><a class="hover:text-mint" href="https://onebar.qex.su/">OneBar</a></li>
+        <li><a class="hover:text-mint" href="https://commander.qex.su/">Commander</a></li>
+        <li><a class="hover:text-mint" href="https://switcher.qex.su/">Switcher</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Страница" class="text-sm">
+      <h2 class="font-display text-xs tracking-[0.2em] uppercase text-cream/45">Страница</h2>
+      <ul class="mt-4 space-y-2.5 text-cream/75">
+        <li><a class="hover:text-mint" href="#products">Продукты</a></li>
+        <li><a class="hover:text-mint" href="#principles">Принципы</a></li>
+        <li><a class="hover:text-mint" href="#roadmap">Развитие</a></li>
+        <li><a class="hover:text-mint" href="#faq">Вопросы</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Открытость" class="text-sm">
+      <h2 class="font-display text-xs tracking-[0.2em] uppercase text-cream/45">Открытость</h2>
+      <ul class="mt-4 space-y-2.5 text-cream/75">
+        <li><a class="hover:text-mint" href="https://github.com/croupier/OneBar">OneBar на GitHub</a></li>
+        <li><a class="hover:text-mint" href="https://github.com/croupier/Filer">Commander на GitHub</a></li>
+        <li><a class="hover:text-mint" href="https://github.com/croupier/Switch">Switcher на GitHub</a></li>
+        <li><a class="hover:text-mint" href="https://github.com/croupier/qex.su">Этот сайт</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="site-container mt-10 flex flex-wrap items-center gap-4 border-t border-graphite-line pt-6 text-xs text-cream/45">
+    <p>© <span data-year>2026</span> croupier. Программы QEX распространяются под открытыми лицензиями.</p>
+    <p class="md:ml-auto">Сайт собран статично и лежит на GitHub Pages.</p>
+  </div>
+</footer>
+</body>
+</html>
